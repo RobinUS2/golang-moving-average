@@ -171,3 +171,20 @@ func TestConcurrent(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestConcurrentValuesSnapshot(t *testing.T) {
+	c := Concurrent(New(2))
+	if c.Values() != nil {
+		t.Fatal("expected nil for an empty window")
+	}
+	c.Add(1, 2)
+	values := c.Values()
+	c.Add(3)
+	if values[0] != 1 {
+		t.Errorf("Add changed the snapshot to %v", values)
+	}
+	values[1] = 10
+	if got := c.Avg(); got != 2.5 {
+		t.Errorf("writing to the snapshot changed the average to %v", got)
+	}
+}

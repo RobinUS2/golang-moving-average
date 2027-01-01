@@ -43,10 +43,11 @@ func (c *ConcurrentMovingAverage) Count() int {
 	return c.ma.Count()
 }
 
+// Values returns a snapshot of the current window.
 func (c *ConcurrentMovingAverage) Values() []float64 {
 	c.mux.RLock()
 	defer c.mux.RUnlock()
-	return c.ma.Values()
+	return append([]float64(nil), c.ma.Values()...)
 }
 
 func (c *ConcurrentMovingAverage) SlotsFilled() bool {
